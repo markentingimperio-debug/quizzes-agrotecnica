@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kit de Planilhas Financeiras — Organize o dinheiro do seu negócio e da sua casa</title>
+<meta name="description" content="5 planilhas prontas com fórmulas montadas + 3 bônus: gastos, fluxo de caixa, precificação, dívidas e reserva. Funciona no Google Planilhas e no Excel. R$ 47." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29648381248153811');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=29648381248153811&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+:root{
+  --bg:#f2f6ec; --bg-soft:#e7efdb; --card:#ffffff;
+  --ink:#1c2b18; --ink-2:#43543c; --ink-3:#71806a; --line:#d7e0c8;
+  --green:#2e7d32; --green-dark:#1b5e20; --green-bright:#43a047;
+  --accent:#e8a33d; --accent-ink:#7a4d00;
+  --shadow:0 18px 45px rgba(27,60,20,.14); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1a0e; --bg-soft:#182818; --card:#1a2b19;
+    --ink:#edf5e6; --ink-2:#c3d4b8; --ink-3:#93a789; --line:#33482f;
+    --green:#66bb6a; --green-dark:#a5d6a7; --green-bright:#81c784;
+    --accent:#f2b95c; --accent-ink:#ffd98f;
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(900px 500px at 110% -10%, rgba(67,160,71,.16), transparent 60%),
+             radial-gradient(700px 420px at -10% 30%, rgba(232,163,61,.10), transparent 55%), var(--bg);
+  color:var(--ink);line-height:1.55;padding-bottom:96px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 40px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 2px 18px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;flex:none;color:#fff;font-size:20px}
+.brand b{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:12px;color:var(--ink-3)}
+.hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:22px}
+.hero-img img{width:100%;height:auto}
+.kicker{display:inline-block;background:var(--bg-soft);color:var(--green-dark);font-weight:700;font-size:12.5px;
+  letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,40px);margin-bottom:12px}
+.sub{font-size:17px;color:var(--ink-2);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{font-size:23px;margin-bottom:12px}
+.card p{color:var(--ink-2)}
+.price-box{text-align:center}
+.price-old{color:var(--ink-3);text-decoration:line-through;font-size:17px}
+.price-now{font-size:44px;font-weight:800;color:var(--green-dark);line-height:1.05;margin:4px 0}
+.price-note{font-size:13.5px;color:var(--ink-3)}
+.cta{display:block;text-align:center;background:var(--green);color:#fff;font-weight:800;font-size:18px;
+  text-decoration:none;padding:16px 20px;border-radius:16px;margin-top:16px;box-shadow:0 10px 24px rgba(46,125,50,.35)}
+.cta:hover{background:var(--green-dark)}
+.cta-sub{text-align:center;font-size:13px;color:var(--ink-3);margin-top:10px}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:9px 0 9px 34px;position:relative;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+ul.check li:last-child{border-bottom:none}
+ul.check li::before{content:"✓";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+ul.check li b{color:var(--ink)}
+ul.dor{list-style:none;margin:0;padding:0}
+ul.dor li{padding:9px 0 9px 34px;position:relative;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+ul.dor li:last-child{border-bottom:none}
+ul.dor li::before{content:"✕";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;
+  background:#b3402a;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+table.stack{width:100%;border-collapse:collapse;font-size:15px}
+table.stack td{padding:10px 6px;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+table.stack td.v{text-align:right;font-weight:700;color:var(--ink);white-space:nowrap}
+table.stack tr.total td{border-bottom:none;font-weight:800;color:var(--ink);font-size:16px}
+table.stack tr.hoje td{color:var(--green-dark);font-size:19px}
+.garantia{display:flex;gap:14px;align-items:flex-start}
+.garantia .selo{font-size:38px;flex:none;line-height:1}
+details{border-bottom:1px dashed var(--line);padding:12px 0}
+details:last-child{border-bottom:none}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+details p{margin-top:8px;color:var(--ink-2);font-size:15px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:50}
+.sticky-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.sticky .p{flex:none}
+.sticky .p s{display:block;font-size:12px;color:var(--ink-3)}
+.sticky .p b{font-size:22px;color:var(--green-dark)}
+.sticky a{flex:1;text-align:center;background:var(--green);color:#fff;font-weight:800;text-decoration:none;
+  padding:13px 10px;border-radius:14px;font-size:16px}
+footer{text-align:center;color:var(--ink-3);font-size:12.5px;padding:10px 18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="brand-mark">🌱</div><div><b>AGROTECNICA</b><span>Produtos digitais</span></div></div>
+
+  <div class="hero-img"><img src="capa.png" alt="Kit de Planilhas Financeiras — Organize o dinheiro do seu negócio e da sua casa" /></div>
+  <span class="kicker">Kit digital · Google Planilhas e Excel</span>
+  <h1>Organize o dinheiro do seu negócio e da sua casa — sem ser contador e sem complicação</h1>
+  <p class="sub">5 planilhas prontas, com as fórmulas montadas e exemplo preenchido, pra você saber de verdade quanto entra, quanto sai e quanto sobra — sem depender de caderno, de memória ou de “acho que tá dando lucro”. Feito pra pequenos vendedores, MEIs e autônomos.</p>
+
+  <div class="card price-box">
+    <div class="price-old">De R$ 158</div><div class="price-now">R$ 47</div><div class="price-note">pagamento único</div>
+    <a class="cta" href="https://pay.hotmart.com/K109086803H">QUERO ORGANIZAR MEU DINHEIRO →</a>
+    <p class="cta-sub">Entrega imediata · Pagamento seguro pela Hotmart · Garantia de 7 dias</p>
+  </div>
+
+  <div class="card">
+    <h2>Você reconhece isso?</h2>
+    <ul class="dor"><li>Mistura o dinheiro do negócio com o da casa e <b>nunca sabe se a loja dá lucro</b> de verdade.</li><li>Vende bem no mês… e mesmo assim <b>fica sem dinheiro</b>, porque o repasse da Shopee e do Mercado Livre não cai na hora da venda.</li><li>Precifica <b>no olho</b>, copiando o concorrente — sem descontar custo, taxa da plataforma e anúncio.</li><li>Tem parcela em 4 lugares diferentes (cartão, boleto do fornecedor, empréstimo, carnê) e não sabe o total que deve nem quando cada uma acaba.</li></ul>
+    <p style='margin-top:14px'>Planilha organiza e mostra a verdade dos números. Com os números na tela, a decisão fica fácil.</p>
+  </div>
+
+  <div class="card">
+    <h2>O que você recebe</h2>
+    <ul class="check"><li><b>1. Controle de Gastos Mensal</b> — tudo que sai, do negócio e da casa, organizado por categoria, com resumo automático.</li><li><b>2. Fluxo de Caixa pra Quem Vende Online</b> — entradas e saídas dia a dia, com a previsão de quando cada repasse das plataformas cai na conta.</li><li><b>3. Calculadora de Precificação</b> — custo + taxas da Shopee, do Mercado Livre e dos anúncios → o preço certo que protege a sua margem em cada canal.</li><li><b>4. Controle de Dívidas e Parcelas</b> — quanto você deve, quanto já pagou e quando cada dívida acaba, tudo numa tela só.</li><li><b>5. Meta e Reserva</b> — quanto guardar por mês e o caminho, mês a mês, até montar sua reserva de emergência.</li><li><b>Instruções em linguagem simples</b> — onde clicar, o que digitar e o que NÃO mexer (as células de fórmula são sinalizadas). Cada planilha vem com exemplo preenchido pra você ver funcionando.</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>A oferta completa</h2>
+    <table class="stack"><tr><td>Kit de Planilhas Financeiras (5 planilhas prontas, com fórmulas)</td><td class="v">R$ 47</td></tr><tr><td>🎁 Bônus 1 — Guia Rápido “Suas Planilhas em 15 Minutos” (PDF com prints)</td><td class="v">R$ 37</td></tr><tr><td>🎁 Bônus 2 — Checklist Financeiro Mensal (1 página imprimível)</td><td class="v">R$ 27</td></tr><tr><td>🎁 Bônus 3 — Planilha “Precificação Relâmpago” (preço certo em 1 tela, no celular)</td><td class="v">R$ 47</td></tr><tr class="total"><td>Valor total percebido</td><td class="v">R$ 158</td></tr><tr class="total hoje"><td>Hoje</td><td class="v">R$ 47</td></tr></table>
+    <a class="cta" href="https://pay.hotmart.com/K109086803H">QUERO ORGANIZAR MEU DINHEIRO →</a>
+    <p class="cta-sub">Pagamento único · Sem mensalidade</p>
+  </div>
+
+  <div class="card garantia">
+    <div class="selo">🛡️</div>
+    <div>
+      <h2>Garantia incondicional de 7 dias</h2>
+      <p>Se não for pra você, peça o reembolso dentro de 7 dias direto na Hotmart, sem burocracia e sem perguntas. É a garantia oficial da plataforma pra produtos digitais.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso saber mexer em planilha?</summary><p>Não. As fórmulas já estão montadas e as células de digitação são sinalizadas. O Guia Rápido (Bônus 1) te coloca rodando em 15 minutos, com prints de tela.</p></details><details><summary>Funciona onde?</summary><p>No Google Planilhas (grátis, no celular ou no computador) e no Excel. Você faz uma cópia pra sua conta e usa pra sempre — é seu, sem mensalidade.</p></details><details><summary>Isso é consultoria financeira ou promessa de lucro?</summary><p>Não. É uma ferramenta de organização: não promete lucro nem faz milagre com dívida. A planilha mostra os seus números de verdade; quem decide e age é você.</p></details><details><summary>As taxas das plataformas estão atualizadas?</summary><p>As tabelas trazem taxas de referência editáveis — confira a taxa vigente no painel da sua plataforma antes de precificar, porque elas mudam. Atualizar a sua leva segundos.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional pela Hotmart: é só pedir o reembolso na plataforma.</p></details>
+  </div>
+
+  <div class="card price-box">
+    <h2 style="margin-bottom:6px">Pronto pra começar?</h2>
+    <div class="price-old">De R$ 158</div><div class="price-now">R$ 47</div><div class="price-note">pagamento único</div>
+    <a class="cta" href="https://pay.hotmart.com/K109086803H">QUERO ORGANIZAR MEU DINHEIRO →</a>
+    <p class="cta-sub">Entrega imediata · Pagamento seguro pela Hotmart · Garantia de 7 dias</p>
+  </div>
+
+  <footer>Produto digital vendido e entregue pela Hotmart. Agrotecnica — loja avaliada em 4,8 pelos clientes e comunidade com +84 mil seguidores.</footer>
+</div>
+
+<div class="sticky"><div class="sticky-in">
+  <div class="p"><s>R$ 158</s><b>R$ 47</b></div>
+  <a href="https://pay.hotmart.com/K109086803H">QUERO ORGANIZAR MEU DINHEIRO →</a>
+</div></div>
+</body>
+</html>
