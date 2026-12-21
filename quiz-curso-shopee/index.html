@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Responda 6 perguntas rápidas e receba o diagnóstico da sua loja na Shopee: tempo de loja, pedidos, anúncios, preço e margem, anúncios pagos e atendimento — e descubra seu gargalo principal." />
+    <link rel="icon" href="data:," />
+    <title>Quiz Curso Shopee — Diagnóstico da Loja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdfcfa;
+        --surface: #ffffff;
+        --surface-2: #f6f3ef;
+        --ink: #211a15;
+        --ink-2: #5d554c;
+        --line: #e7e0d6;
+        --brand: #ee4d2d;
+        --brand-dark: #c93a1f;
+        --brand-soft: #fdeee9;
+        --ok: #1e7d46;
+        --ok-soft: #e7f4ec;
+        --warn: #a35b00;
+        --warn-soft: #fdf1de;
+        --shadow: 0 10px 30px rgba(64, 32, 16, .10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171310;
+          --surface: #211c18;
+          --surface-2: #2a241f;
+          --ink: #f4ede6;
+          --ink-2: #bcae9f;
+          --line: #3a332c;
+          --brand: #ff6a4d;
+          --brand-dark: #ff8266;
+          --brand-soft: #3a2019;
+          --ok: #5ec98a;
+          --ok-soft: #1d2f24;
+          --warn: #f0b35c;
+          --warn-soft: #332818;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3 { font-family: "Sora", "Public Sans", system-ui, sans-serif; line-height: 1.18; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 18px 56px; }
+
+      /* ---------- progress ---------- */
+      .progress-zone { padding: 6px 2px 0; }
+      .progress-meta {
+        display: flex; justify-content: space-between; align-items: baseline;
+        font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px;
+      }
+      .progress-track { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+      .progress-fill { height: 100%; width: 0%; background: var(--brand); border-radius: 99px; transition: width .45s ease; }
+      .back-btn {
+        background: none; border: 0; color: var(--ink-2); font-weight: 600; font-size: 14.5px;
+        padding: 10px 6px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .back-btn svg { width: 16px; height: 16px; flex: none; }
+
+      /* ---------- screens ---------- */
+      .screen { display: none; }
+      .screen.active { display: block; animation: rise .35s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .screen.active { animation: none; }
+        .progress-fill { transition: none; }
+      }
+
+      /* ---------- intro ---------- */
+      .badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand-soft); color: var(--brand-dark);
+        font-weight: 700; font-size: 13.5px; padding: 7px 13px; border-radius: 99px; margin-bottom: 18px;
+      }
+      .badge svg { width: 16px; height: 16px; }
+      .intro h1 { font-size: clamp(29px, 7.4vw, 40px); font-weight: 800; letter-spacing: -.01em; }
+      .intro h1 em { font-style: normal; color: var(--brand); }
+      .intro .lead { margin-top: 16px; font-size: 18px; color: var(--ink-2); }
+      .intro .lead b { color: var(--ink); }
+      .checklist { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+      .checklist li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+      .checklist .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-soft); display: grid; place-items: center; }
+      .checklist .ic svg { width: 19px; height: 19px; color: var(--brand-dark); }
+      .checklist b { display: block; font-size: 16px; }
+      .checklist span { color: var(--ink-2); font-size: 15px; }
+      .cta {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; min-height: 58px; margin-top: 26px;
+        background: var(--brand); color: #fff; border: 0; border-radius: 14px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 18px;
+        box-shadow: 0 8px 20px rgba(238, 77, 45, .28);
+        transition: background .15s ease, transform .15s ease;
+        text-decoration: none; text-align: center; padding: 14px 18px;
+      }
+      .cta:hover { background: var(--brand-dark); }
+      .cta:active { transform: scale(.99); }
+      .cta svg { width: 20px; height: 20px; flex: none; }
+      .micro { margin-top: 14px; text-align: center; font-size: 14px; color: var(--ink-2); }
+
+      /* ---------- questions ---------- */
+      .q-tag { font-size: 13.5px; font-weight: 700; color: var(--brand-dark); margin-bottom: 10px; }
+      .q-title { font-size: clamp(23px, 6vw, 28px); font-weight: 700; }
+      .q-sub { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+      .options { display: grid; gap: 12px; margin-top: 24px; }
+      .option {
+        display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+        background: var(--surface); border: 2px solid var(--line); border-radius: 14px;
+        padding: 16px; min-height: 60px; color: var(--ink);
+        font-size: 16.5px; font-weight: 600; line-height: 1.35;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .option small { display: block; font-weight: 500; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+      .option .radio {
+        flex: none; width: 24px; height: 24px; border-radius: 50%;
+        border: 2px solid var(--line); display: grid; place-items: center; background: var(--surface);
+      }
+      .option .radio::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: transparent; }
+      .option:hover { border-color: var(--brand); }
+      .option.selected { border-color: var(--brand); background: var(--brand-soft); }
+      .option.selected .radio { border-color: var(--brand); }
+      .option.selected .radio::after { background: var(--brand); }
+
+      /* ---------- analysing ---------- */
+      .analysing { text-align: center; padding-top: 34px; }
+      .spinner {
+        width: 58px; height: 58px; margin: 0 auto 22px; border-radius: 50%;
+        border: 5px solid var(--brand-soft); border-top-color: var(--brand);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+      .analysing h2 { font-size: 26px; font-weight: 700; }
+      .analysing p { color: var(--ink-2); margin-top: 8px; }
+      .steps { margin: 28px auto 0; max-width: 420px; text-align: left; display: grid; gap: 12px; }
+      .step {
+        display: flex; align-items: center; gap: 12px; padding: 13px 15px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        font-weight: 600; font-size: 15.5px; color: var(--ink-2); opacity: .45; transition: opacity .3s ease;
+      }
+      .step .dot {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--surface-2); font-size: 13px; font-weight: 700;
+      }
+      .step .dot svg { width: 14px; height: 14px; display: none; }
+      .step.on { opacity: 1; color: var(--ink); }
+      .step.done { opacity: 1; color: var(--ink); }
+      .step.done .dot { background: var(--ok-soft); color: var(--ok); }
+      .step.done .dot .num { display: none; }
+      .step.done .dot svg { display: block; }
+
+      /* ---------- result ---------- */
+      .diag-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 20px; box-shadow: var(--shadow);
+      }
+      .diag-label { font-size: 13.5px; font-weight: 700; color: var(--brand-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+      .diag-label svg { width: 17px; height: 17px; }
+      .diag-card h2 { font-size: clamp(24px, 6.4vw, 30px); font-weight: 800; }
+      .diag-card h2 em { font-style: normal; color: var(--brand); }
+      .diag-text { margin-top: 14px; color: var(--ink-2); font-size: 16.5px; }
+      .diag-text b { color: var(--ink); }
+      .profile-line {
+        margin-top: 18px; background: var(--surface-2); border-radius: 12px; padding: 14px 16px;
+        font-size: 15px; color: var(--ink-2);
+      }
+      .profile-line b { color: var(--ink); }
+      .also { margin-top: 22px; }
+      .also h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+      .also ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .also li {
+        display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: var(--ink-2);
+        background: var(--warn-soft); border-radius: 10px; padding: 11px 13px;
+      }
+      .also li svg { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--warn); }
+      .also li b { color: var(--ink); }
+
+      .fix { margin-top: 26px; }
+      .fix h3 { font-size: 19px; font-weight: 700; }
+      .fix p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+      .fix p b { color: var(--ink); }
+
+      /* ---------- offer ---------- */
+      .offer {
+        margin-top: 30px; background: var(--surface); border: 2px solid var(--brand);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      }
+      .offer-head { background: var(--brand); color: #fff; padding: 20px; }
+      .offer-head .course-tag { font-size: 13px; font-weight: 700; opacity: .9; }
+      .offer-head h3 { font-size: 23px; font-weight: 800; margin-top: 4px; }
+      .offer-head p { margin-top: 6px; font-size: 15px; opacity: .95; }
+      .offer-body { padding: 22px 20px 24px; }
+      .offer-body h4 { font-family: "Sora", sans-serif; font-size: 16.5px; margin: 0 0 12px; }
+      .learn { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 10px; }
+      .learn li { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; }
+      .learn li svg { width: 19px; height: 19px; flex: none; color: var(--ok); margin-top: 2px; }
+      .learn li b { font-weight: 700; }
+      .learn li span { color: var(--ink-2); }
+      .format-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px;
+      }
+      .chip svg { width: 15px; height: 15px; color: var(--brand-dark); }
+      .price-box { text-align: center; margin-top: 20px; }
+      .price-from { font-size: 15px; color: var(--ink-2); }
+      .price-from s { font-weight: 600; }
+      .price-now { font-family: "Sora", sans-serif; font-size: 44px; font-weight: 800; color: var(--brand); line-height: 1.1; }
+      .price-now small { font-size: 17px; font-weight: 700; color: var(--ink-2); }
+      .price-note { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+      .guarantee {
+        display: flex; gap: 12px; align-items: flex-start; margin-top: 20px;
+        background: var(--ok-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px;
+      }
+      .guarantee svg { width: 22px; height: 22px; flex: none; color: var(--ok); margin-top: 1px; }
+      .guarantee b { display: block; }
+      .guarantee span { color: var(--ink-2); }
+      .restart {
+        display: block; margin: 22px auto 0; background: none; border: 0; color: var(--ink-2);
+        font-weight: 600; font-size: 15px; padding: 12px 16px; min-height: 48px; text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .fineprint { margin-top: 26px; text-align: center; font-size: 13px; color: var(--ink-2); }
+    </style>
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29648381248153811');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=29648381248153811&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+  <body>
+    <main class="wrap">
+
+      <!-- progress -->
+      <div class="progress-zone" id="progress-zone" hidden>
+        <button class="back-btn" id="back-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          Voltar
+        </button>
+        <div class="progress-meta">
+          <span id="progress-label">Pergunta 1 de 6</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <!-- INTRO -->
+      <section class="screen intro active" id="screen-intro">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          Diagnóstico gratuito da sua loja
+        </span>
+        <h1>Sua loja na Shopee vende pouco — <em>mas você sabe exatamente por quê?</em></h1>
+        <p class="lead">Quase toda loja travada tem <b>um gargalo principal</b>: anúncio que ninguém clica, preço que come a margem, anúncio pago sem estratégia ou atendimento que perde a venda. Responda 6 perguntas rápidas e descubra o seu.</p>
+
+        <ul class="checklist">
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+            <div><b>Diagnóstico na hora</b><span>Seu gargalo principal, explicado com base nas suas respostas.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <div><b>Leva menos de 1 minuto</b><span>6 perguntas sobre tempo de loja, pedidos, anúncios, preço, Ads e atendimento.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><b>Sem cadastro</b><span>Nada de e-mail ou telefone: o resultado aparece aqui mesmo.</span></div>
+          </li>
+        </ul>
+
+        <button class="cta" id="start-btn" type="button">
+          Fazer meu diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="micro">Feito para quem já vende — ou quer começar a vender — na Shopee.</p>
+      </section>
+
+      <!-- QUESTION -->
+      <section class="screen" id="screen-question">
+        <p class="q-tag" id="q-tag"></p>
+        <h2 class="q-title" id="q-title"></h2>
+        <p class="q-sub" id="q-sub"></p>
+        <div class="options" id="q-options"></div>
+      </section>
+
+      <!-- ANALYSING -->
+      <section class="screen analysing" id="screen-analysing">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Analisando sua loja…</h2>
+        <p>Cruzando suas respostas pra encontrar o gargalo principal.</p>
+        <div class="steps">
+          <div class="step" id="step-1">
+            <span class="dot"><span class="num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            Lendo o momento da sua loja
+          </div>
+          <div class="step" id="step-2">
+            <span class="dot"><span class="num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            Comparando anúncios, preço e atendimento
+          </div>
+          <div class="step" id="step-3">
+            <span class="dot"><span class="num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            Identificando seu gargalo principal
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="screen" id="screen-result">
+        <div class="diag-card">
+          <p class="diag-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            Seu gargalo principal
+          </p>
+          <h2 id="diag-title"></h2>
+          <p class="diag-text" id="diag-text"></p>
+          <div class="profile-line" id="profile-line"></div>
+          <div class="also" id="also-box" hidden>
+            <h3>Também merece atenção na sua loja:</h3>
+            <ul id="also-list"></ul>
+          </div>
+        </div>
+
+        <div class="fix">
+          <h3 id="fix-title"></h3>
+          <p id="fix-text"></p>
+        </div>
+
+        <div class="offer">
+          <div class="offer-head">
+            <p class="course-tag">MINICURSO PRÁTICO · AGROTECNICA</p>
+            <h3>Como Destravar Suas Vendas na Shopee</h3>
+            <p>O passo a passo direto ao ponto pra corrigir o gargalo da sua loja e voltar a vender — sem enrolação e sem teoria solta.</p>
+          </div>
+          <div class="offer-body">
+            <h4>O que você vai aprender:</h4>
+            <ul class="learn">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <div><b>Anúncios que aparecem e vendem</b> <span>— foto, título com as palavras que o cliente busca e descrição que convence.</span></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <div><b>Preço com margem de verdade</b> <span>— como calcular contando taxas, comissão e frete da Shopee, sem vender no prejuízo.</span></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <div><b>Shopee Ads sem jogar dinheiro fora</b> <span>— quando anunciar, quanto investir e como ler o resultado.</span></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                <div><b>Atendimento que fecha venda</b> <span>— resposta rápida no chat e reputação que empurra sua loja pra cima nas buscas.</span></div>
+              </li>
+            </ul>
+
+            <div class="format-row">
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg> 6 aulas em vídeo</span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Cerca de 20 minutos, direto ao ponto</span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Acesso imediato após o pagamento</span>
+            </div>
+
+            <div class="price-box">
+              <p class="price-from">De <s>R$ 297</s> por apenas</p>
+              <p class="price-now"><small>R$</small> 147</p>
+              <p class="price-note">Pagamento seguro pela Hotmart · Pix, cartão ou boleto</p>
+            </div>
+
+            <a class="cta" href="https://pay.hotmart.com/C109044714L" target="_blank" rel="noopener">
+              Quero destravar minha loja
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+
+            <div class="guarantee">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div>
+                <b>Garantia incondicional de 7 dias</b>
+                <span>Se não for pra você, peça o reembolso direto na Hotmart dentro de 7 dias e receba 100% do valor de volta. Sem perguntas, sem risco.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="restart" id="restart-btn" type="button">Refazer o diagnóstico</button>
+        <p class="fineprint">Diagnóstico gerado a partir das suas respostas neste quiz. Resultado educacional — não é promessa de faturamento.</p>
+      </section>
+
+    </main>
+
+    <script>
+      (function () {
+        var QUESTIONS = [
+          {
+            tag: "Tempo de loja",
+            title: "Há quanto tempo você vende na Shopee?",
+            sub: "Conta desde a abertura da loja, mesmo que tenha ficado parada um tempo.",
+            options: [
+              { label: "Ainda vou começar / menos de 1 mês", scores: { fundacao: 2 } },
+              { label: "De 1 a 6 meses", scores: { fundacao: 1 } },
+              { label: "De 6 meses a 1 ano", scores: {} },
+              { label: "Mais de 1 ano", scores: {} }
+            ]
+          },
+          {
+            tag: "Pedidos",
+            title: "Quantos pedidos sua loja fez no último mês?",
+            sub: "Vale uma estimativa — é o termômetro atual da loja.",
+            options: [
+              { label: "Nenhum ainda", scores: { fundacao: 2 } },
+              { label: "De 1 a 10 pedidos", scores: { anuncios: 1 } },
+              { label: "De 11 a 50 pedidos", scores: {} },
+              { label: "Mais de 50 pedidos", scores: {} }
+            ]
+          },
+          {
+            tag: "Anúncios",
+            title: "Como estão as fotos e os títulos dos seus anúncios?",
+            sub: "Pensa no seu produto principal, o que você mais quer vender.",
+            options: [
+              { label: "Foto simples do celular e título básico", small: "Ex.: só o nome do produto, sem palavras de busca", scores: { anuncios: 2 } },
+              { label: "Fotos boas, mas o título é curto e genérico", scores: { anuncios: 2 } },
+              { label: "Nunca parei pra avaliar isso", scores: { anuncios: 1 } },
+              { label: "Fotos caprichadas e título com as palavras que o cliente busca", scores: {} }
+            ]
+          },
+          {
+            tag: "Preço e margem",
+            title: "Como você define o preço dos seus produtos?",
+            sub: "Seja sincero — é aqui que muita loja vende bastante e lucra pouco.",
+            options: [
+              { label: "Copio o preço dos concorrentes", scores: { preco: 2 } },
+              { label: "Coloco um valor que “parece justo”", scores: { preco: 2 } },
+              { label: "Calculo meus custos, mas sem contar taxas e frete da Shopee", scores: { preco: 1 } },
+              { label: "Sei exatamente minha margem em cada produto", scores: {} }
+            ]
+          },
+          {
+            tag: "Anúncios pagos",
+            title: "Você usa o Shopee Ads (anúncios pagos)?",
+            sub: "A ferramenta de anúncios dentro do próprio painel da Shopee.",
+            options: [
+              { label: "Nunca usei", scores: { ads: 2 } },
+              { label: "Já testei e só perdi dinheiro", scores: { ads: 2 } },
+              { label: "Uso, mas sem acompanhar o resultado", scores: { ads: 1 } },
+              { label: "Uso com estratégia e sei o retorno que dá", scores: {} }
+            ]
+          },
+          {
+            tag: "Atendimento",
+            title: "Como é seu atendimento no chat da Shopee?",
+            sub: "Tempo de resposta e jeito de responder contam — e muito — pro algoritmo.",
+            options: [
+              { label: "Respondo quando dá, às vezes horas depois", scores: { atendimento: 2 } },
+              { label: "Respondo no mesmo dia, sem pressa", scores: { atendimento: 1 } },
+              { label: "Respondo rápido, mas sem um jeito certo de conduzir a venda", scores: { atendimento: 1 } },
+              { label: "Respondo em minutos e aproveito o chat pra fechar vendas", scores: {} }
+            ]
+          }
+        ];
+
+        var BOTTLENECKS = {
+          fundacao: {
+            title: "Sua loja ainda não tem <em>base pra vender</em>",
+            text: "Pelas suas respostas, o problema não é esforço: é <b>fundação</b>. Loja nova (ou parada) sem os primeiros pedidos entra num ciclo cruel — a Shopee mostra menos quem vende menos, e quem aparece menos, vende menos ainda. Antes de pensar em anúncio pago ou promoção, você precisa montar a base certa: primeiros anúncios bem feitos, preço calculado e os primeiros pedidos rodando.",
+            fixTitle: "O que destrava uma loja no começo",
+            fixText: "No curso, você monta essa base do jeito certo desde o início: <b>anúncio completo que a Shopee empurra nas buscas, preço com margem desde o primeiro produto</b> e o caminho pros primeiros pedidos — sem queimar dinheiro em anúncio pago antes da hora.",
+            short: "Base da loja"
+          },
+          anuncios: {
+            title: "Seu gargalo é o <em>anúncio</em>: ele não aparece — ou aparece e não convence",
+            text: "A Shopee é uma vitrine de busca: se o título não tem as palavras que o cliente digita e a foto não para o dedo de quem rola a tela, <b>seu produto simplesmente não existe pra quem quer comprar</b>. Não adianta baixar preço nem impulsionar um anúncio que ninguém clica — primeiro ele precisa ser encontrado e desejado.",
+            fixTitle: "O que destrava um anúncio invisível",
+            fixText: "No curso, você aprende a montar <b>foto que chama atenção, título com as palavras de busca certas e descrição que responde as dúvidas</b> antes do cliente perguntar — o trio que faz o anúncio aparecer e converter.",
+            short: "Anúncios fracos"
+          },
+          preco: {
+            title: "Seu gargalo é <em>preço e margem</em>: você pode estar vendendo no prejuízo sem saber",
+            text: "Preço copiado do concorrente ou “no achismo” ignora o que a Shopee desconta de você: <b>comissão, taxa de serviço, custo do frete e do anúncio</b>. Resultado clássico: a loja até vende, mas o dinheiro some no fim do mês. Sem margem calculada por produto, crescer só aumenta o tamanho do problema.",
+            fixTitle: "O que destrava o preço",
+            fixText: "No curso, você aprende a <b>calcular o preço contando todas as taxas da Shopee</b> e a saber, produto por produto, quanto sobra de verdade no seu bolso — pra competir sem trabalhar de graça.",
+            short: "Preço e margem"
+          },
+          ads: {
+            title: "Seu gargalo é o <em>tráfego pago</em>: o Shopee Ads está sem estratégia",
+            text: "Anúncio pago sem método é loteria: ou você nunca testa (e fica refém só do orgânico), ou testa no impulso e <b>queima dinheiro em produto e palavra errados</b>. O Ads da Shopee funciona — mas só quando entra depois do anúncio pronto, com orçamento controlado e leitura do retorno.",
+            fixTitle: "O que destrava o Shopee Ads",
+            fixText: "No curso, você aprende <b>quando vale anunciar, quanto colocar por dia e como ler o resultado</b> pra escalar o que dá retorno e cortar o que só gasta — sem achismo e sem susto no fim do mês.",
+            short: "Shopee Ads"
+          },
+          atendimento: {
+            title: "Seu gargalo é o <em>atendimento</em>: venda morrendo no chat",
+            text: "Na Shopee, <b>tempo de resposta entra na reputação da loja</b> — e reputação empurra (ou enterra) seus anúncios nas buscas. Pior: cliente que pergunta no chat está com o cartão na mão; cada hora sem resposta é uma venda indo pro concorrente que respondeu em minutos.",
+            fixTitle: "O que destrava o atendimento",
+            fixText: "No curso, você monta um <b>atendimento rápido que conduz pra compra</b>: tempo de resposta que protege sua reputação e respostas que transformam pergunta em pedido fechado.",
+            short: "Atendimento"
+          }
+        };
+
+        var ORDER = ["fundacao", "anuncios", "preco", "ads", "atendimento"];
+
+        var screens = {
+          intro: document.getElementById("screen-intro"),
+          question: document.getElementById("screen-question"),
+          analysing: document.getElementById("screen-analysing"),
+          result: document.getElementById("screen-result")
+        };
+        var progressZone = document.getElementById("progress-zone");
+        var progressFill = document.getElementById("progress-fill");
+        var progressLabel = document.getElementById("progress-label");
+        var progressPct = document.getElementById("progress-pct");
+        var backBtn = document.getElementById("back-btn");
+        var qTag = document.getElementById("q-tag");
+        var qTitle = document.getElementById("q-title");
+        var qSub = document.getElementById("q-sub");
+        var qOptions = document.getElementById("q-options");
+
+        var current = 0;
+        var answers = [];
+        var advancing = false;
+
+        function show(name) {
+          Object.keys(screens).forEach(function (k) {
+            screens[k].classList.toggle("active", k === name);
+          });
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+
+        function setProgress() {
+          var pct = Math.round((answers.length / QUESTIONS.length) * 100);
+          progressFill.style.width = pct + "%";
+          progressPct.textContent = pct + "%";
+          progressLabel.textContent = "Pergunta " + Math.min(current + 1, QUESTIONS.length) + " de " + QUESTIONS.length;
+          backBtn.style.visibility = current === 0 && answers.length === 0 ? "hidden" : "visible";
+        }
+
+        function renderQuestion() {
+          var q = QUESTIONS[current];
+          qTag.textContent = q.tag;
+          qTitle.textContent = q.title;
+          qSub.textContent = q.sub || "";
+          qSub.style.display = q.sub ? "" : "none";
+          qOptions.innerHTML = "";
+          q.options.forEach(function (opt, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option";
+            var radio = document.createElement("span");
+            radio.className = "radio";
+            radio.setAttribute("aria-hidden", "true");
+            var txt = document.createElement("span");
+            txt.textContent = opt.label;
+            if (opt.small) {
+              var sm = document.createElement("small");
+              sm.textContent = opt.small;
+              txt.appendChild(sm);
+            }
+            btn.appendChild(radio);
+            btn.appendChild(txt);
+            if (answers[current] === idx) btn.classList.add("selected");
+            btn.addEventListener("click", function () { choose(idx, btn); });
+            qOptions.appendChild(btn);
+          });
+          setProgress();
+          show("question");
+        }
+
+        function choose(idx, btn) {
+          if (advancing) return;
+          advancing = true;
+          answers[current] = idx;
+          var all = qOptions.querySelectorAll(".option");
+          all.forEach(function (el) { el.classList.remove("selected"); });
+          btn.classList.add("selected");
+          setTimeout(function () {
+            advancing = false;
+            if (current < QUESTIONS.length - 1) {
+              current++;
+              renderQuestion();
+            } else {
+              runAnalysis();
+            }
+          }, 280);
+        }
+
+        backBtn.addEventListener("click", function () {
+          if (advancing) return;
+          if (current > 0) {
+            current--;
+            answers.length = current;
+            renderQuestion();
+          } else {
+            answers = [];
+            progressZone.hidden = true;
+            show("intro");
+          }
+        });
+
+        document.getElementById("start-btn").addEventListener("click", function () {
+          current = 0;
+          answers = [];
+          progressZone.hidden = false;
+          renderQuestion();
+        });
+
+        document.getElementById("restart-btn").addEventListener("click", function () {
+          current = 0;
+          answers = [];
+          progressZone.hidden = true;
+          show("intro");
+        });
+
+        function runAnalysis() {
+          progressZone.hidden = true;
+          show("analysing");
+          var steps = [1, 2, 3].map(function (n) { return document.getElementById("step-" + n); });
+          steps.forEach(function (s) { s.classList.remove("on", "done"); });
+          steps.forEach(function (s, i) {
+            setTimeout(function () { s.classList.add("on"); }, 250 + i * 650);
+            setTimeout(function () { s.classList.remove("on"); s.classList.add("done"); }, 250 + i * 650 + 480);
+          });
+          setTimeout(showResult, 250 + 3 * 650 + 350);
+        }
+
+        function computeScores() {
+          var scores = { fundacao: 0, anuncios: 0, preco: 0, ads: 0, atendimento: 0 };
+          answers.forEach(function (idx, qi) {
+            var opt = QUESTIONS[qi].options[idx];
+            if (!opt) return;
+            Object.keys(opt.scores).forEach(function (k) { scores[k] += opt.scores[k]; });
+          });
+          return scores;
+        }
+
+        function showResult() {
+          var scores = computeScores();
+          var main = ORDER[0];
+          ORDER.forEach(function (k) { if (scores[k] > scores[main]) main = k; });
+          var b = BOTTLENECKS[main];
+
+          document.getElementById("diag-title").innerHTML = b.title;
+          document.getElementById("diag-text").innerHTML = b.text;
+          document.getElementById("fix-title").textContent = b.fixTitle;
+          document.getElementById("fix-text").innerHTML = b.fixText;
+
+          var tempo = QUESTIONS[0].options[answers[0]].label.toLowerCase();
+          var pedidos = QUESTIONS[1].options[answers[1]].label.toLowerCase();
+          document.getElementById("profile-line").innerHTML =
+            "Seu momento hoje: loja com <b>" + tempo + "</b> e <b>" + pedidos + "</b> no último mês. " +
+            "O diagnóstico acima foi montado em cima dessas respostas — e é exatamente esse gargalo que o curso ataca primeiro.";
+
+          var also = ORDER.filter(function (k) { return k !== main && scores[k] >= 2; });
+          var alsoBox = document.getElementById("also-box");
+          var alsoList = document.getElementById("also-list");
+          if (also.length) {
+            alsoBox.hidden = false;
+            alsoList.innerHTML = "";
+            also.forEach(function (k) {
+              var li = document.createElement("li");
+              li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span><b>' + BOTTLENECKS[k].short + "</b> — também apareceu nas suas respostas e entra no plano do curso.</span>";
+              alsoList.appendChild(li);
+            });
+          } else {
+            alsoBox.hidden = true;
+          }
+
+          show("result");
+        }
+      })();
+    </script>
+  </body>
+</html>
